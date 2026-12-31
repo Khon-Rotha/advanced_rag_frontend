@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Brand: Growth Green */
+  --brand-primary: #16a34a;
+  --brand-primary-hover: #15803d;
+  --brand-primary-light: #dcfce7;
+  --brand-primary-soft: #f0fdf4;
+  --brand-primary-foreground: #ffffff;
+
+  /* Secondary: Deep Slate */
+  --slate-primary: #1e293b;
+  --slate-secondary: #334155;
+  --slate-supporting: #475569;
+
+  /* Tertiary: Warm Amber */
+  --amber-primary: #f59e0b;
+  --amber-light: #fef3c7;
+  --amber-foreground: #92400e;
+
+  /* Neutrals */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --subtle-foreground: #94a3b8;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #16a34a;
+  --destructive: #dc2626;
+  --destructive-light: #fee2e2;
+  --destructive-foreground: #ffffff;
+
+  /* Sidebar */
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e8f0;
+  --sidebar-active-bg: #f0fdf4;
+  --sidebar-active-fg: #15803d;
+  --sidebar-fg: #334155;
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  /* Brand: Growth Green preserved in Dark Mode */
+  --brand-primary: #22c55e;
+  --brand-primary-hover: #16a34a;
+  --brand-primary-light: rgba(22, 163, 74, 0.22);
+  --brand-primary-soft: rgba(22, 163, 74, 0.12);
+  --brand-primary-foreground: #052e16;
+
+  /* Secondary: Deep Slate */
+  --slate-primary: #f1f5f9;
+  --slate-secondary: #cbd5e1;
+  --slate-supporting: #94a3b8;
+
+  /* Tertiary: Warm Amber */
+  --amber-primary: #fbbf24;
+  --amber-light: rgba(245, 158, 11, 0.18);
+  --amber-foreground: #fde68a;
+
+  /* Neutrals */
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --subtle-foreground: #64748b;
+  --border: #1e293b;
+  --input: #334155;
+  --ring: #22c55e;
+  --destructive: #ef4444;
+  --destructive-light: rgba(239, 68, 68, 0.18);
+  --destructive-foreground: #ffffff;
+
+  /* Sidebar */
+  --sidebar-bg: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-active-bg: rgba(22, 163, 74, 0.16);
+  --sidebar-active-fg: #4ade80;
+  --sidebar-fg: #cbd5e1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-light: var(--brand-primary-light);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-primary-foreground: var(--brand-primary-foreground);
+  --color-secondary: var(--slate-primary);
+  --color-secondary-muted: var(--slate-secondary);
+  --color-amber: var(--amber-primary);
+  --color-amber-light: var(--amber-light);
+  --color-amber-foreground: var(--amber-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-light: var(--destructive-light);
+
+  --font-sans: "Google Sans", "Product Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Google Sans", "Product Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--subtle-foreground);
+}
